@@ -31,7 +31,7 @@ const signup_handle = async(req,res) => {
     return res.json(user)
 }
 
-const login_handler = async (req,res) => {
+const login_handle = async (req,res) => {
     // collecting data
     const {email, password} = req.body
 
@@ -53,4 +53,4 @@ const login_handler = async (req,res) => {
     
 }
 
-module.exports = {signup_handle, login_handler}
+module.exports = {signup_handle, login_handle}

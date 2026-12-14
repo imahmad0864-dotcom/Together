@@ -23,10 +23,10 @@ const signup_handle = async(req,res) => {
     const user = new User({
         "name": name,
         "email": email,
-        "hashed_passowrd": hashed_password
+        "hashed_password": hashed_password
     })
     // user saving
-    user.save()
+    await user.save()
     // response
     return res.json(user)
 }
@@ -40,10 +40,8 @@ const login_handle = async (req,res) => {
     // if user does not exist
     if (!user) return res.json({"error": "user not found"})
 
-    const user_pass = user.hashed_passowrd
-
     // verifying user password
-    const ismatch = await hash_verify(password, user_pass)
+    const ismatch = await hash_verify(password, user.hashed_password)
     // if not matched
     if(!ismatch) return res.json({"error": "incorrect credentials"})
     

@@ -7,6 +7,10 @@ const create_handle = async (req,res) => {
     const {account_number, broker_name, password} = req.body
     if (!account_number || !broker_name || !password) return res.json({"error": "missing fields"})
 
+    const exist = await Trader.findOne({"account_number": account_number})
+    // if trader account already exists
+    if(exist) return res.json({"error": "trader account already exists"})
+    
     // hashing password
     const hashed_password = await bcrypt.hash(password, 10)
     // creating new trader account
@@ -21,4 +25,9 @@ const create_handle = async (req,res) => {
     return res.json(trader)
 }
 
-module.exports = {create_handle}
+const return_balance = async (req,res) => {
+    const balance = req.trader.account_balance; // Assuming the trader object is attached to the request by the middleware
+    return res.json({ balance });
+};
+
+module.exports = {create_handle, return_balance}

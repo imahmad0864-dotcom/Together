@@ -14,6 +14,7 @@ connectdb()
 
 // new user
 app.use('/user', authRoute)
+app.use('/trader', require('./routes/traderAccountRoutes'))
 
 
 // health

@@ -1,5 +1,6 @@
 const User = require('../models/userSchema')
 const bcrypt = require('bcrypt')
+const jwt = require('jsonwebtoken')
 
 const salt_rounds = 10
 const hashpassword = async (password) =>{
@@ -46,9 +47,11 @@ const login_handle = async (req,res) => {
     const ismatch = await hash_verify(password, user.hashed_password)
     // if not matched
     if(!ismatch) return res.json({"error": "incorrect credentials"})
+
+    const token = jwt.sign({"id": user._id}, process.env.JWT_SECRET, {expiresIn: "1h"})
     
     // returing response
-    return res.json(user)
+    return res.json({user, token})
     
     
 }

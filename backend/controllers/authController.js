@@ -16,7 +16,9 @@ const hash_verify = async (password, hashed_password) => {
 const signup_handle = async(req,res) => {
     // collecting data
     const {name, email, password } = req.body
-    
+    const exist = await User.findOne({"email": email})
+    // if user already exists
+    if(exist) return res.json({"error": "user already exists"})
     // password hashing
     const hashed_password = await hashpassword(password)
     // creating new user

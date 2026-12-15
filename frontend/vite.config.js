@@ -6,6 +6,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/user": "http://localhost:8000",
+      "/trader": "http://localhost:8000",
     },
   },
 });

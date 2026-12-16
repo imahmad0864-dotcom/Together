@@ -5,8 +5,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      "/user": "http://localhost:8000",
-      "/trader": "http://localhost:8000",
+      "/api": "http://localhost:8000",
     },
   },
 });

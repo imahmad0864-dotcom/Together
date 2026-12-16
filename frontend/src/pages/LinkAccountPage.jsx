@@ -16,7 +16,7 @@ export default function LinkAccountPage({ token, accountExists, onAccountLinked,
     setLoading(true);
     setStatus({ type: "", message: "" });
     try {
-      const response = await fetch("/trader/create", {
+      const response = await fetch("/api/trader/create", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

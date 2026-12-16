@@ -23,7 +23,7 @@ export default function AuthPage({ mode, onNavigate, onLogin }) {
     setLoading(true);
     setStatus({ type: "", message: "" });
     try {
-      const response = await fetch(`/user/${isRegister ? "signup" : "login"}`, {
+      const response = await fetch(`/api/user/${isRegister ? "signup" : "login"}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -135,6 +135,11 @@ export default function AuthPage({ mode, onNavigate, onLogin }) {
             </button>
           </div>
           <div className="auth-disclaimer"><Icon name="lock" size={15} /> Your account details are sent securely to the Together server.</div>
+          {!isRegister && (
+            <button className="master-login-link" onClick={() => onNavigate("master-login")}>
+              Master trader? Sign in here
+            </button>
+          )}
         </section>
       </div>
     </main>

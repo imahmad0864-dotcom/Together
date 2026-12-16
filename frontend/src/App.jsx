@@ -3,6 +3,7 @@ import SiteHeader from "./components/SiteHeader";
 import AuthPage from "./pages/AuthPage";
 import DashboardPage from "./pages/DashboardPage";
 import HomePage from "./pages/HomePage";
+import MasterLoginPage from "./pages/MasterLoginPage";
 
 const SESSION_KEY = "together.session";
 const dashboardPages = new Set(["dashboard", "connect-account", "trades", "history", "calculator", "traders", "settings"]);
@@ -10,6 +11,7 @@ const dashboardPages = new Set(["dashboard", "connect-account", "trades", "histo
 function pageFromPath() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
   if (path === "/login" || path === "/register") return path.slice(1);
+  if (path === "/master/login") return "master-login";
   if (path === "/dashboard") return "dashboard";
   if (path.startsWith("/dashboard/")) {
     const subpage = path.slice("/dashboard/".length);
@@ -50,6 +52,7 @@ function initialPage() {
 
 function pathForPage(page) {
   if (page === "home") return "/";
+  if (page === "master-login") return "/master/login";
   if (dashboardPages.has(page)) return page === "dashboard" ? "/dashboard" : `/dashboard/${page}`;
   return `/${page}`;
 }
@@ -147,9 +150,11 @@ export default function App() {
   return (
     <div className="app-shell">
       <SiteHeader onNavigate={navigate} activePage={page} />
-      {page === "home"
-        ? <HomePage onNavigate={navigate} />
-        : <AuthPage key={page} mode={page} onLogin={handleLogin} onNavigate={navigate} />}
+      {page === "home" && <HomePage onNavigate={navigate} />}
+      {page === "master-login" && <MasterLoginPage />}
+      {["login", "register"].includes(page) && (
+        <AuthPage key={page} mode={page} onLogin={handleLogin} onNavigate={navigate} />
+      )}
     </div>
   );
 }

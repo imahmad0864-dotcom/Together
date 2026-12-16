@@ -1,20 +1,30 @@
 require('dotenv').config()
 const express = require('express')
+const cors = require('cors')
+const cookieParser = require('cookie-parser')
 
 // database
 const connectdb = require('./config/db')
 
 // routes
 const authRoute = require('./routes/authRoute')
+const masterRoute = require('./routes/masterRoute')
+const traderRoute = require('./routes/traderRoute')
 
 const app = express()
 app.use(express.json())
+app.use(cors({
+    credentials: true,
+    origin: process.env.CLIENT_URL
+}))
+app.use(cookieParser())
 
 connectdb()
 
 // new user
-app.use('/user', authRoute)
-app.use('/trader', require('./routes/traderAccountRoutes'))
+app.use('/api/user', authRoute)
+app.use('/api/master', masterRoute)
+app.use('/api/trader', traderRoute)
 
 
 // health

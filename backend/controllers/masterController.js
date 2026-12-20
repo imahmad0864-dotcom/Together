@@ -14,12 +14,12 @@ const master_login_handle = async (req,res) => {
     // finding master
     const master = await Master.findOne({"email": email}).select('+hashed_password')
     // if master does not exist
-    if (!master) return res.json({"error": "master not found"})
+    if (!master) return res.status(401).json({"error": "master not found"})
 
     // verifying master password
     const ismatch = await hash_verify(password, master.hashed_password)
     // if not matched
-    if(!ismatch) return res.json({"error": "incorrect credentials"})
+    if(!ismatch) return res.status(401).json({"error": "incorrect credentials"})
 
     const token = jwt.sign({"id": master._id}, process.env.MASTER_JWT_SECRET, {expiresIn: "1h"})
 
@@ -37,4 +37,20 @@ const master_login_handle = async (req,res) => {
     
 }
 
-module.exports = {master_login_handle}
+const master_session_handle = async (req, res) => {
+    const master = await Master.findById(req.master.id).select('name email')
+    if (!master) return res.status(401).json({ error: 'Master account not found.' })
+    return res.json({ master: { id: master._id, name: master.name, email: master.email } })
+}
+
+const master_logout_handle = (req, res) => {
+    res.clearCookie('master_token', {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'strict',
+        path: '/api/master',
+    })
+    return res.json({ message: 'Master logged out.' })
+}
+
+module.exports = {master_login_handle, master_session_handle, master_logout_handle}

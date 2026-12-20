@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Icon from "../components/Icon";
 
-export default function MasterLoginPage() {
+export default function MasterLoginPage({ onMasterLogin }) {
   const [values, setValues] = useState({ email: "", password: "" });
   const [status, setStatus] = useState({ type: "", message: "" });
   const [loading, setLoading] = useState(false);
@@ -31,11 +31,14 @@ export default function MasterLoginPage() {
         throw new Error(result.error || "We couldn't sign you in. Please try again.");
       }
 
+      const sessionResponse = await fetch("/api/master/session", { credentials: "include" });
+      const sessionResult = await sessionResponse.json();
+      if (!sessionResponse.ok || !sessionResult.master) {
+        throw new Error(sessionResult.error || "Master sign-in could not be verified.");
+      }
+
       setValues((current) => ({ ...current, password: "" }));
-      setStatus({
-        type: "success",
-        message: "Master sign-in successful. Your secure session cookie has been set.",
-      });
+      onMasterLogin();
     } catch (error) {
       setStatus({
         type: "error",

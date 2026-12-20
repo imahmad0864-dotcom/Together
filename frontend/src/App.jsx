@@ -4,14 +4,17 @@ import AuthPage from "./pages/AuthPage";
 import DashboardPage from "./pages/DashboardPage";
 import HomePage from "./pages/HomePage";
 import MasterLoginPage from "./pages/MasterLoginPage";
+import MasterDashboardPage from "./pages/MasterDashboardPage";
 
 const SESSION_KEY = "together.session";
 const dashboardPages = new Set(["dashboard", "connect-account", "trades", "history", "calculator", "traders", "settings"]);
+const masterPages = new Set(["master-dashboard"]);
 
 function pageFromPath() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
   if (path === "/login" || path === "/register") return path.slice(1);
   if (path === "/master/login") return "master-login";
+  if (path === "/master/dashboard") return "master-dashboard";
   if (path === "/dashboard") return "dashboard";
   if (path.startsWith("/dashboard/")) {
     const subpage = path.slice("/dashboard/".length);
@@ -53,6 +56,7 @@ function initialPage() {
 function pathForPage(page) {
   if (page === "home") return "/";
   if (page === "master-login") return "/master/login";
+  if (page === "master-dashboard") return "/master/dashboard";
   if (dashboardPages.has(page)) return page === "dashboard" ? "/dashboard" : `/dashboard/${page}`;
   return `/${page}`;
 }
@@ -125,6 +129,20 @@ export default function App() {
     navigate("home");
   };
 
+  const handleMasterLogin = () => navigate("master-dashboard");
+  const handleMasterInvalid = () => navigate("master-login");
+
+  if (masterPages.has(page)) {
+    return (
+      <div className="app-shell">
+        <MasterDashboardPage
+          onMasterInvalid={handleMasterInvalid}
+          onNavigate={navigate}
+        />
+      </div>
+    );
+  }
+
   if (dashboardPages.has(page)) {
     if (!sessionIsValid(session)) {
       return (
@@ -151,7 +169,7 @@ export default function App() {
     <div className="app-shell">
       <SiteHeader onNavigate={navigate} activePage={page} />
       {page === "home" && <HomePage onNavigate={navigate} />}
-      {page === "master-login" && <MasterLoginPage />}
+      {page === "master-login" && <MasterLoginPage onMasterLogin={handleMasterLogin} />}
       {["login", "register"].includes(page) && (
         <AuthPage key={page} mode={page} onLogin={handleLogin} onNavigate={navigate} />
       )}

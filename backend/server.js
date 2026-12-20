@@ -9,7 +9,8 @@ const connectdb = require('./config/db')
 // routes
 const authRoute = require('./routes/authRoute')
 const masterRoute = require('./routes/masterRoute')
-const traderRoute = require('./routes/traderRoute')
+const traderRoute = require('./routes/traderAccountRoutes')
+const cryptoRoute = require('./routes/cryptoRoute')
 
 const app = express()
 app.use(express.json())
@@ -25,6 +26,7 @@ connectdb()
 app.use('/api/user', authRoute)
 app.use('/api/master', masterRoute)
 app.use('/api/trader', traderRoute)
+app.use('/api/crypto', cryptoRoute)
 
 
 // health

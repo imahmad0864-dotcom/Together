@@ -19,6 +19,12 @@ const iconPaths = {
   menu: <><path d="M4 6h16M4 12h16M4 18h16" /></>,
   close: <><path d="m18 6-12 12M6 6l12 12" /></>,
   trend: <><path d="m3 17 6-6 4 4 8-9" /><path d="M15 6h6v6" /></>,
+  coins: <><circle cx="8" cy="8" r="5" /><path d="M13.5 5.5a5 5 0 1 1-3 9.5M8 6v4m-2-2h4M16 14v4m-2-2h4" /></>,
+  chart: <><path d="M3 3v18h18" /><path d="m7 14 4-4 3 3 6-7" /></>,
+  sliders: <><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M2 14h4m4-6h4m4 8h4" /></>,
+  refresh: <><path d="M20 7v5h-5M4 17v-5h5" /><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2" /></>,
+  activity: <><path d="M3 12h4l3-9 4 18 3-9h4" /></>,
+  signal: <><path d="M2 20h20M5 16v-3m5 3V8m5 8V4m5 12v-6" /></>,
 };
 
 export default function Icon({ name, size = 18, className = "" }) {
